@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
 import { ProductCategoryTemplate } from "@/components/product-category-template";
 
 export const metadata: Metadata = {
@@ -11,11 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <Header />
-      <main><ProductCategoryTemplate slug="custom-hydraulic-cylinder" /></main>
-      <Footer />
-    </>
-  );
+  return <ProductCategoryTemplate slug="custom-hydraulic-cylinder" />;
 }

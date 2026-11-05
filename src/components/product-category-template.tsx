@@ -1,127 +1,79 @@
+import { ChevronRight, ClipboardCheck } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Breadcrumb } from "@/components/breadcrumb";
-import { FAQAccordion } from "@/components/faq-accordion";
-import { ProductCard } from "@/components/product-card";
-import { ProductSidebar } from "@/components/product-sidebar";
 import { productCategories, products, site } from "@/lib/site";
+import { InnerFrame } from "./inner/inner-frame";
+import { Checklist, CtaBand, Eyebrow, FAQ, QuoteLink, SectionHeading, SectionNav, SpecTable, SplitHero, photoTitle } from "./inner/primitives";
+
+export const legacyCylinderSlugs = ["hydraulic-cylinder", "welded-hydraulic-cylinder", "custom-hydraulic-cylinder"];
 
 export function ProductCategoryTemplate({ slug }: { slug: string }) {
   const category = productCategories.find((item) => item.slug === slug);
-
   if (!category) notFound();
 
-  const categoryProducts = products.filter((product) => category.products.includes(product.slug) || product.category === category.slug);
+  const specs = products.find((item) => item.slug === slug)?.specs ?? {};
+  const rows = [
+    ["Bore size", specs["Bore Size"] || "Per drawing"],
+    ["Rod diameter", specs["Rod Diameter"] || "Per drawing"],
+    ["Stroke length", specs["Stroke Length"] || "Per drawing"],
+    ["Working pressure", specs["Working Pressure"] || "Confirm application requirements"],
+    ["Mounting / ports", specs["Mounting Type"] || "Confirm interface and installation space"],
+    ["Seal system", specs["Seal Type"] || "Confirm pressure, temperature and application"],
+    ["Testing", specs.Testing || "Agree pressure, leakage and inspection requirements"],
+  ] as const;
+
+  const parent = productCategories.find((item) => item.slug === category.parent);
   const breadcrumbItems = [
-    { label: "Home", href: "/" },
-    { label: "Products", href: "/products" },
-    ...(category.parent
-      ? [{ label: productCategories.find((item) => item.slug === category.parent)?.name ?? "Hydraulic Cylinder", href: `/products/${category.parent}` }]
-      : []),
-    { label: category.name },
+    ["/", "Home"], ["/products", "Products"],
+    ...(parent ? [[`/products/${parent.slug}`, parent.name]] : []),
+    [`/products/${slug}`, category.name],
   ];
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: breadcrumbItems.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.label,
-      item: item.href ? `${site.domain}${item.href}` : `${site.domain}/products/${category.slug}`,
-    })),
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: category.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: breadcrumbItems.map(([href, name], index) => ({
+        "@type": "ListItem", position: index + 1, name, item: `${site.domain}${href}`,
+      })),
+    },
+    {
+      "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: category.faqs.map(({ question, answer }) => ({
+        "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ];
+  const related = productCategories.filter((item) => item.slug !== slug && legacyCylinderSlugs.includes(item.slug));
 
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <section className="bg-white py-14">
-        <div className="container">
-          <Breadcrumb items={breadcrumbItems} />
-          <div className="mt-8 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--amber)]">Product category</p>
-              <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight text-[var(--ink)] md:text-5xl">
-                {category.title}
-              </h1>
-              <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--steel)]">{category.intro}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact" className="inline-flex h-11 items-center justify-center rounded-md bg-[var(--amber)] px-4 font-semibold text-white">
-                  Send Inquiry
-                </Link>
-                <Link href="/products" className="inline-flex h-11 items-center justify-center rounded-md border border-[var(--line)] px-4 font-semibold text-[var(--ink)]">
-                  All Products
-                </Link>
-              </div>
-            </div>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-[var(--line)] bg-[var(--muted)]">
-              <Image
-                src={category.image}
-                alt={`${category.name} manufacturing and supply visual`}
-                fill
-                priority
-                className="object-cover"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-            </div>
-          </div>
+    <InnerFrame>
+      {jsonLd.map((data) => <script key={data["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />)}
+      <SplitHero title={category.name} kicker="Hydraulic cylinder engineering" description={category.intro}
+        src={category.image} caption={`${photoTitle(category.image) ?? category.name} · manufacturing context`} ancestors={[["/products", "Products"]]}>
+        <div className="actions"><QuoteLink product={slug} label="Discuss Your Application" /><a className="btn secondary" href="#specifications">View engineering inputs</a></div>
+      </SplitHero>
+      <SectionNav links={[["specifications", "Engineering inputs"], ["review", "Drawing review"], ["faq", "FAQ"]]} />
+      <section className="section tight" id="specifications"><div className="wrap tech-grid">
+        <div><SectionHeading kicker="Specify your project" title="Engineering inputs" />
+          <SpecTable rows={rows} caption="The drawing and operating conditions define the order-specific requirements." />
         </div>
-      </section>
-
-      <section className="section">
-        <div className="container grid gap-8 lg:grid-cols-[0.34fr_1fr]">
-          <ProductSidebar active={category.slug} />
-          <div className="grid gap-8">
-            <div className="grid gap-5 md:grid-cols-2">
-              {categoryProducts.map((product) => (
-                <ProductCard key={product.slug} item={product} href={`/products/${product.slug}`} />
-              ))}
-            </div>
-
-            <section className="rounded-md border border-[var(--line)] bg-white p-6">
-              <h2 className="text-3xl font-semibold text-[var(--ink)]">How to Choose / What to Consider</h2>
-              <div className="mt-5 grid gap-5">
-                {category.sections.map((section) => (
-                  <article key={section.heading} className="rounded-md border border-[var(--line)] bg-[var(--background)] p-5">
-                    <h3 className="text-xl font-semibold text-[var(--ink)]">{section.heading}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[var(--steel)]">{section.body}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            <section className="rounded-md border border-[var(--line)] bg-white p-6">
-              <h2 className="text-3xl font-semibold text-[var(--ink)]">FAQ</h2>
-              <div className="mt-5">
-                <FAQAccordion items={category.faqs} />
-              </div>
-            </section>
-
-            <section className="rounded-md border border-[var(--line)] bg-[#071428] p-6 text-white">
-              <h2 className="text-3xl font-semibold">Need technical support?</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-white/72">
-                Send your drawing, specification, or application requirements. XIJIU will help review
-                technical details and provide practical quotation support.
-              </p>
-              <Link href="/contact" className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-[var(--amber)] px-4 font-semibold text-white">
-                Contact XIJIU
-              </Link>
-            </section>
-          </div>
-        </div>
-      </section>
-    </>
+        <aside className="sheet-aside"><Eyebrow>Quotation checklist</Eyebrow><h3>Prepare the cylinder details</h3>
+          <Checklist items={["Bore and rod size", "Stroke and working pressure", "Mounting, port position and environment", "Quantity and inspection requirements"]} />
+          <QuoteLink product={slug} />
+        </aside>
+      </div></section>
+      <section className="section tight mist" id="review"><div className="wrap">
+        <SectionHeading kicker="Technical review" title="What to confirm" />
+        <div className="feature-rows">{category.sections.map(({ heading, body }) => <article className="feature-row" key={heading}>
+          <ClipboardCheck className="ico" aria-hidden="true" /><h3>{heading}</h3><p>{body}</p>
+        </article>)}</div>
+      </div></section>
+      <section className="section tight" id="faq"><div className="wrap">
+        <SectionHeading title="Questions buyers ask" /><FAQ items={category.faqs} />
+        <div className="actions mt-[18px]">{related.map((item) => <Link className="btn secondary" href={`/products/${item.slug}`} key={item.slug}>
+          {item.name}<ChevronRight className="ico" aria-hidden="true" />
+        </Link>)}</div>
+      </div></section>
+      <CtaBand title="Discuss your cylinder application" description="Send the drawing, operating conditions and installation details." product={slug} />
+    </InnerFrame>
   );
 }

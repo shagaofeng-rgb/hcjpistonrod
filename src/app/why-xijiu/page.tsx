@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ClipboardCheck, FileCheck2, Globe2, Settings2, ShieldCheck, Truck, Wrench } from "lucide-react";
-import { AdvantageCard } from "@/components/advantage-card";
-import { Breadcrumb } from "@/components/breadcrumb";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { company } from "../../../data/company";
+import { ArrowRight, FileText, PackageCheck, Settings2, ShieldCheck } from "lucide-react";
+import { InnerFrame } from "@/components/inner/inner-frame";
+import { Checklist, CtaBand, Photo, QuoteLink, SectionHeading, SplitHero, factoryPhoto } from "@/components/inner/primitives";
 
 export const metadata: Metadata = {
   title: "Why Xijiu",
@@ -15,129 +10,39 @@ export const metadata: Metadata = {
   alternates: { canonical: "/why-xijiu" },
 };
 
-const advantages = [
-  {
-    icon: Settings2,
-    title: "Rod Specification Support",
-    body:
-      "Material, hardness requirement, chrome plating requirement, length, tolerance, and end machining can be reviewed according to your drawing or sample.",
-  },
-  {
-    icon: Wrench,
-    title: "Heat Treatment and Precision Manufacturing",
-    body:
-      "Heat treatment, CNC machining, honing, polishing, chrome surface preparation, inspection, and packing are managed as connected production steps.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Strict Inspection",
-    body:
-      "Incoming material checks, hardness checks, dimensional inspection, surface inspection, chrome layer review, and final inspection reduce sourcing risk.",
-  },
-  {
-    icon: FileCheck2,
-    title: "Quality Documents",
-    body:
-      "Available documents can be provided upon request according to order requirements, including inspection and testing records.",
-  },
-  {
-    icon: Truck,
-    title: "Delivery Planning",
-    body:
-      "Custom projects and repeat orders are managed with technical confirmation, production planning, packing, and shipment coordination.",
-  },
-  {
-    icon: Globe2,
-    title: "Export Support",
-    body:
-      "Overseas customers receive communication support for drawings, quotations, packing, documentation, and after-sales response.",
-  },
+const capabilitySteps = [
+  { Icon: FileText, title: "Drawing & specification review", body: "Confirm material, length, diameter, tolerance, surface condition and end machining against the project requirement." },
+  { Icon: Settings2, title: "Machining & surface finishing", body: "Agree the applicable grinding, polishing, machining, heat treatment or chrome plating route before production." },
+  { Icon: ShieldCheck, title: "Inspection & documentation", body: "Review dimensional checks, straightness, surface condition and the inspection documents specified for the order." },
+  { Icon: PackageCheck, title: "Protected packing & export", body: "Confirm handling protection, shipment method and export documents with Nantong HCJ." },
 ];
 
 export default function WhyXijiuPage() {
   return (
-    <>
-      <Header />
-      <main>
-        <section className="bg-white py-16">
-          <div className="container">
-            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Why Xijiu" }]} />
-            <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--amber)]">Why XIJIU</p>
-            <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight text-[var(--ink)] md:text-5xl">
-              Why Global Customers Choose XIJIU
-            </h1>
-            <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--steel)]">
-              {company.entityStatement} We provide piston rods, hard chrome plated rods, honed tubes,
-              hollow chrome plated rods, and drawing-based rod components for overseas machinery customers who need
-              controlled quality, clear communication, and practical customization support.
-            </p>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { src: "/images/factory/cnc-machining-line.jpg", label: "CNC Machining" },
-                { src: "/images/factory/heat-treatment-line.jpg", label: "Heat Treatment Line" },
-                { src: "/images/factory/chrome-rod-stock.jpg", label: "Chrome Rod Stock" },
-                { src: "/images/site/export-wooden-crate-packing.jpg", label: "Export Wooden Crate Packing" },
-              ].map((item) => (
-                <div key={item.label} className="relative aspect-square overflow-hidden rounded-md bg-[var(--muted)]">
-                  <Image
-                    src={item.src}
-                    alt={`${item.label} at XIJIU factory`}
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-[#071428]/45" />
-                  <span className="absolute bottom-4 left-4 right-4 text-sm font-semibold text-white">{item.label}</span>
-                </div>
-              ))}
-            </div>
-            <div className="grid gap-5 md:grid-cols-2">
-              {advantages.map((item) => (
-                <AdvantageCard key={item.title} {...item} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section bg-white">
-          <div className="container grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--amber)]">Risk Control</p>
-              <h2 className="mt-3 text-3xl font-semibold text-[var(--ink)]">What buyers can expect before ordering</h2>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {[
-                "Requirement and drawing review before quotation",
-                "Material, hardness, chrome plating, length, and end machining reviewed by drawing",
-                "Quality records available upon request",
-                "Export packing and documentation coordination",
-              ].map((item) => (
-                <div key={item} className="flex gap-3 rounded-md border border-[var(--line)] bg-[var(--background)] p-4 font-semibold text-[var(--ink)]">
-                  <ClipboardCheck className="shrink-0 text-[var(--teal)]" size={20} /> {item}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container rounded-md bg-[#071428] p-8 text-white">
-            <h2 className="text-3xl font-semibold">Need technical support?</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/72">
-              Send drawings, specifications, or application requirements. XIJIU will help review the technical details and provide practical quotation support.
-            </p>
-            <Link href="/contact" className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-[var(--amber)] px-4 font-semibold text-white">
-              Contact XIJIU
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <InnerFrame>
+      <SplitHero title="Drawing to delivery" crumbLabel="Why Xijiu" kicker="Why XIJIU"
+        description="A clear review process for hydraulic components, from the initial drawing through manufacturing, inspection and export packing."
+        src={factoryPhoto("cnc-machining-line")} caption="CNC machining line · XIJIU workshop" dark>
+        <div className="actions">
+          <a href="#manufacturing-steps" className="btn light">See the Review Process<ArrowRight className="ico" aria-hidden="true" /></a>
+          <QuoteLink label="Discuss Your Drawing" />
+        </div>
+      </SplitHero>
+      <section className="section" id="manufacturing-steps"><div className="wrap">
+        <SectionHeading kicker="What buyers can expect" title="Four checkpoints before shipment" />
+        <div className="feature-rows">{capabilitySteps.map(({ Icon, title, body }, index) => (
+          <article className="feature-row" key={title}>
+            <Icon className="ico" aria-hidden="true" /><h3><span className="tiny-label">0{index + 1} /</span> {title}</h3><p>{body}</p>
+          </article>
+        ))}</div>
+      </div></section>
+      <section className="section tight mist"><div className="wrap split top">
+        <div><SectionHeading kicker="Order-specific checks" title="Agree the acceptance criteria" description="Inspection requirements follow the approved drawing and the component's intended application." />
+          <Checklist items={["Material identification and dimensions", "Finish and hardness where specified", "Inspection documents if required", "Packing protection and export coordination"]} />
+        </div>
+        <Photo src={factoryPhoto("heat-treatment-line")} caption="Heat treatment line" stamp="XIJIU WORKSHOP" />
+      </div></section>
+      <CtaBand title="Ready for a technical review?" description="Send your drawing or dimensional specification to start the conversation." />
+    </InnerFrame>
   );
 }

@@ -1,25 +1,33 @@
 "use client";
 
-import { useState } from "react";
-import { CheckCircle2, FileUp, Loader2, Send } from "lucide-react";
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { CheckCircle2, FileUp, Loader2 } from "lucide-react";
+import { SectionHeading } from "./inner/primitives";
 
 const MAX_ATTACHMENT_SIZE = 4 * 1024 * 1024;
-
-const interestedProducts = [
-  "Chrome Plated Rod",
-  "Hydraulic Piston Rod",
-  "Induction Hardened Chrome Rod",
-  "Hollow Chrome Plated Rod",
-  "Honed Tube",
-  "Skived and Roller Burnished Tube",
+const profiles = [
+  ["Manufacturer", "OEM / Manufacturer"],
+  ["Distributor", "Distributor"],
+  ["Wholesaler", "Wholesaler"],
+  ["End User", "End user"],
+  ["Engineering Company", "Engineering company"],
+  ["Other", "Other"],
 ];
 
-export function RfqForm() {
+export function RfqForm({ products, initialProduct }: {
+  products: { slug: string; name: string }[];
+  initialProduct?: string;
+}) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [feedback, setFeedback] = useState("");
-  const [drawingName, setDrawingName] = useState("Choose PDF, Word, image, DWG, or DXF");
 
-  async function submit(formData: FormData) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     setStatus("sending");
     setFeedback("");
     try {
@@ -38,10 +46,11 @@ export function RfqForm() {
         setFeedback(result?.error ?? "Inquiry could not be submitted. Please email ada@hcjpistonrod.com directly.");
         return;
       }
+      form.reset();
       setStatus("sent");
       setFeedback(result.emailDelivered === false
-        ? `Thank you. Your inquiry is recorded in our system. Our email notification is currently unavailable. For urgent requests, please contact us by WhatsApp or email. Reference: ${result.reference}`
-        : `Thank you. Your inquiry has been recorded and emailed to our sales team. Reference: ${result.reference}`);
+        ? `Your inquiry has been received. Reference ${result.reference}. For urgent requests, please contact us by WhatsApp or email.`
+        : `Your inquiry has been received and emailed to our sales team. Reference ${result.reference}.`);
     } catch {
       setStatus("error");
       setFeedback("The inquiry service is temporarily unavailable. Please email ada@hcjpistonrod.com directly.");
@@ -49,106 +58,47 @@ export function RfqForm() {
   }
 
   return (
-    <form action={submit} aria-busy={status === "sending"} className="grid gap-5 rounded-md border border-[var(--line)] bg-white p-5 sm:p-6">
-      <label className="hidden" aria-hidden="true">
-        Website
-        <input name="website" tabIndex={-1} autoComplete="off" />
-      </label>
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-          Name
-          <input required name="name" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15" />
-        </label>
-        <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-          Business Email
-          <input required type="email" name="email" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15" />
-        </label>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-          WhatsApp / Phone
-          <input name="phone" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15" />
-        </label>
-        <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-          Company
-          <input name="company" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15" />
-        </label>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-          Country / Region
-          <input name="country" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15" />
-        </label>
-        <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-          Business Type
-          <select name="profile" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15">
-            <option>Distributor</option>
-            <option>Manufacturer</option>
-            <option>Wholesaler</option>
-            <option>End User</option>
-            <option>Engineering Company</option>
+    <form action="/api/rfq" method="post" encType="multipart/form-data" onSubmit={submit} aria-label="Request a quote" aria-busy={status === "sending"} className="inquiry">
+      <SectionHeading title="Request a quote" description={initialProduct ? `Product selected from the catalog: ${initialProduct}` : "Fields marked * are required."} />
+      <label hidden>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      <fieldset><legend>01 / Project details</legend><div className="form-fields">
+        <label>Product
+          <select name="product" defaultValue={initialProduct ?? ""}>
+            <option value="">Select a product</option>
+            {products.map(({ slug, name }) => <option key={slug} value={name}>{name}</option>)}
           </select>
         </label>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-          Product
-          <select name="product" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15">
-            {interestedProducts.map((product) => (
-              <option key={product}>{product}</option>
-            ))}
+        <label>Quantity / annual volume<input name="volume" placeholder="e.g. 100 pieces" /></label>
+        <label className="wide">Technical requirements *
+          <textarea required name="message" rows={4} placeholder="Material, dimensions, tolerances, surface condition, end details and application" />
+        </label>
+        <label className="wide">Drawing or specification
+          <input type="file" name="drawing" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.dwg,.dxf" aria-describedby="drawing-help" />
+          <span id="drawing-help" className="form-hint">PDF, Word, JPG, PNG, DWG or DXF · Maximum 4 MB</span>
+        </label>
+      </div></fieldset>
+      <fieldset><legend>02 / Contact details</legend><div className="form-fields">
+        <label>Name *<input required name="name" autoComplete="name" /></label>
+        <label>Business email *<input required name="email" type="email" autoComplete="email" /></label>
+        <label>Company<input name="company" autoComplete="organization" /></label>
+        <label>WhatsApp / phone<input name="phone" type="tel" autoComplete="tel" /></label>
+        <label>Country / region<input name="country" autoComplete="country-name" /></label>
+        <label>Buyer profile
+          <select name="profile" defaultValue="">
+            <option value="">Select buyer profile</option>
+            {profiles.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
-        <label className="grid min-w-0 gap-2 text-sm font-medium text-[var(--ink)]">
-          Drawing Upload
-          <span className="flex h-11 min-w-0 cursor-pointer items-center gap-2 rounded-md border border-[var(--line)] bg-white px-3 text-sm font-normal text-[var(--steel)]">
-            <FileUp size={17} className="shrink-0 text-[var(--teal)]" />
-            <span className="truncate">{drawingName}</span>
-          </span>
-          <input
-            type="file"
-            name="drawing"
-            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.dwg,.dxf"
-            className="sr-only"
-            onChange={(event) => setDrawingName(event.target.files?.[0]?.name || "Choose PDF, Word, image, DWG, or DXF")}
-          />
-          <span className="text-xs font-normal text-[var(--steel)]">Maximum file size: 4 MB. For larger drawings, email ada@hcjpistonrod.com.</span>
-        </label>
-      </div>
-      <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-        Quantity / Annual Volume
-        <input name="volume" placeholder="Example: trial quantity or estimated annual demand" className="h-11 rounded-md border border-[var(--line)] px-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15" />
+      </div></fieldset>
+      <label className="form-consent">
+        <input required type="checkbox" name="privacy" />
+        <span>I agree to the <Link href="/privacy-policy">Privacy Policy</Link> and the use of these details to respond to my inquiry. *</span>
       </label>
-      <label className="grid gap-2 text-sm font-medium text-[var(--ink)]">
-        Requirement
-        <textarea
-          required
-          name="message"
-          rows={5}
-          placeholder="Please share material, dimensions, tolerance, surface requirement, end machining, target application, and drawing or sample details."
-          className="resize-none rounded-md border border-[var(--line)] px-3 py-3 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[#19a9e5]/15"
-        />
-      </label>
-      <label className="flex items-start gap-3 text-sm leading-6 text-[var(--steel)]">
-        <input required type="checkbox" name="privacy" className="mt-1 h-4 w-4 shrink-0 accent-[var(--teal)]" />
-        <span>
-          I agree that XIJIU may use these details and uploaded drawings to respond to this inquiry under the{" "}
-          <a href="/privacy-policy" className="font-semibold text-[var(--teal)] underline">Privacy Policy</a>.
-        </span>
-      </label>
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[var(--amber)] px-5 font-semibold text-white transition hover:bg-[var(--teal-dark)] active:translate-y-px disabled:cursor-wait disabled:opacity-70"
-      >
-        {status === "sending" ? <Loader2 className="animate-spin" size={18} /> : status === "sent" ? <CheckCircle2 size={18} /> : <Send size={18} />}
-        {status === "sent" ? "Inquiry Sent" : "Submit Inquiry"}
+      <button className="btn primary" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? <Loader2 className="ico motion-safe:animate-spin" aria-hidden="true" /> : status === "sent" ? <CheckCircle2 className="ico" aria-hidden="true" /> : <FileUp className="ico" aria-hidden="true" />}
+        {status === "sending" ? "Sending…" : "Send Inquiry"}
       </button>
-      {feedback && (
-        <p role="status" aria-live="polite" className={`text-sm ${status === "error" ? "text-red-700" : "text-[var(--teal-dark)]"}`}>
-          {feedback}
-        </p>
-      )}
+      <p className="form-feedback" role="status" aria-live="polite" data-error={status === "error" || undefined} data-success={status === "sent" || undefined}>{feedback}</p>
     </form>
   );
 }

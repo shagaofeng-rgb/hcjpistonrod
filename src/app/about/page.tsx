@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Building2, Factory, MapPin } from "lucide-react";
-import { Breadcrumb } from "@/components/breadcrumb";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { capabilities, site } from "@/lib/site";
+import { ArrowRight, Factory, MapPin, PackageCheck } from "lucide-react";
+import { InnerFrame } from "@/components/inner/inner-frame";
+import { CtaBand, Eyebrow, Photo, SectionHeading, SplitHero, factoryPhoto, photoTitle } from "@/components/inner/primitives";
+import { site } from "@/lib/site";
 import { company } from "../../../data/company";
-import { factoryPhotos } from "../../../data/factory-photos";
 
 export const metadata: Metadata = {
   title: "About XIJIU",
@@ -15,6 +12,11 @@ export const metadata: Metadata = {
     "About XIJIU Intelligent Equipment, piston rod and hard chrome plated rod manufacturer, and Nantong Huichenjin trading support structure.",
   alternates: { canonical: "/about" },
 };
+
+const workshopPhotos = [
+  "workshop-overview", "cnc-workshop-active", "heat-treatment-line",
+  "polishing-workshop", "machined-rod-ends-angle", "packing-area",
+].map(factoryPhoto);
 
 export default function AboutPage() {
   const organizationJsonLd = {
@@ -29,107 +31,36 @@ export default function AboutPage() {
   };
 
   return (
-    <>
-      <Header />
-      <main>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
-        <section className="bg-white py-16">
-          <div className="container">
-            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About XIJIU" }]} />
-            <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--amber)]">About XIJIU</p>
-            <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight text-[var(--ink)] md:text-5xl">
-              Piston Rod and Chrome Plated Rod Manufacturer
-            </h1>
-            <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--steel)]">
-              {company.entityStatement} The website serves overseas B2B customers looking for piston rods,
-              hard chrome plated rods, honed tubes, hollow chrome plated rods, and drawing-based rod components
-              with clear technical communication.
-            </p>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container grid gap-6 md:grid-cols-3">
-            <article className="rounded-md border border-[var(--line)] bg-white p-6">
-              <Factory className="text-[var(--amber)]" size={24} />
-              <h2 className="mt-4 text-xl font-semibold text-[var(--ink)]">Factory</h2>
-              <p className="mt-2 text-sm leading-6 text-[var(--steel)]">{site.factoryName}</p>
-            </article>
-            <article className="rounded-md border border-[var(--line)] bg-white p-6">
-              <Building2 className="text-[var(--amber)]" size={24} />
-              <h2 className="mt-4 text-xl font-semibold text-[var(--ink)]">Trading Company</h2>
-              <p className="mt-2 text-sm leading-6 text-[var(--steel)]">{site.exportCompanyName}</p>
-            </article>
-            <article className="rounded-md border border-[var(--line)] bg-white p-6">
-              <MapPin className="text-[var(--amber)]" size={24} />
-              <h2 className="mt-4 text-xl font-semibold text-[var(--ink)]">Address</h2>
-              <p className="mt-2 text-sm leading-6 text-[var(--steel)]">{site.address}</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="section bg-white">
-          <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--amber)]">Capabilities</p>
-              <h2 className="mt-3 text-3xl font-semibold text-[var(--ink)]">Manufacturing and export support</h2>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {capabilities.map((item) => (
-                <div key={item} className="rounded-md border border-[var(--line)] bg-[var(--background)] p-4 font-semibold text-[var(--ink)]">
-                  {item}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container">
-            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--amber)]">Factory Photos</p>
-                <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-[var(--ink)]">Real workshop, production, and product details</h2>
-              </div>
-              <Link href="/contact" className="font-semibold text-[var(--teal)]">
-                Discuss a project
-              </Link>
-            </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {factoryPhotos.map((photo) => (
-                <article key={photo.file} className="overflow-hidden rounded-md border border-[var(--line)] bg-white">
-                  <div className="relative aspect-[16/10] bg-[var(--muted)]">
-                    <Image
-                      src={photo.file}
-                      alt={`${photo.title} at XIJIU factory`}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-semibold text-[var(--ink)]">{photo.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[var(--steel)]">{photo.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container rounded-md bg-[#071428] p-8 text-white">
-            <h2 className="text-3xl font-semibold">Need technical support?</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/72">
-              Share drawings or requirements for material, hardness, chrome plating, length, diameter, and end machining. The team will review feasibility and quotation details.
-            </p>
-            <Link href="/contact" className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-[var(--amber)] px-4 font-semibold text-white">
-              Send Inquiry
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <InnerFrame>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+      <SplitHero title="The factory behind XIJIU" crumbLabel="About XIJIU" kicker="About XIJIU"
+        description="Hydraulic component manufacturing in Nantong, Jiangsu, with export support through Nantong HCJ."
+        src={factoryPhoto("factory-exterior")} caption="XIJIU factory exterior · Nantong, Jiangsu">
+        <div className="actions">
+          <a className="btn primary" href="#factory-gallery">Explore the Factory<ArrowRight className="ico" aria-hidden="true" /></a>
+          <Link className="btn link" href="/why-xijiu">Manufacturing &amp; quality<ArrowRight className="ico" aria-hidden="true" /></Link>
+        </div>
+      </SplitHero>
+      <section className="section tight"><div className="wrap">
+        <SectionHeading kicker="Company structure" title="Manufacturing and export support" />
+        <div className="grid-2">
+          <article className="identity-block"><Factory className="ico" aria-hidden="true" /><span className="tiny-label">Manufacturing</span><h3>{company.factoryName}</h3><p>Production and technical review for piston rods, chrome plated rods, honed tubes and related hydraulic components.</p></article>
+          <article className="identity-block"><PackageCheck className="ico" aria-hidden="true" /><span className="tiny-label">Export support</span><h3>{company.exportCompanyName}</h3><p>Overseas quotation, contract communication, export documentation and shipment coordination.</p></article>
+        </div>
+      </div></section>
+      <section className="section mist" id="factory-gallery"><div className="wrap">
+        <SectionHeading kicker="Factory photographs" title="Inside the workshop" description="Production equipment, machining details and protected packing at the XIJIU manufacturing site." />
+        <div className="grid-3 photo-wall">{workshopPhotos.map((src, index) => (
+          <Photo key={src} src={src} caption={photoTitle(src)} stamp={String(index + 1).padStart(2, "0")} sizes="(max-width: 640px) 95vw, (max-width: 890px) 48vw, 400px" />
+        ))}</div>
+      </div></section>
+      <section className="section tight"><div className="wrap location-box"><div className="split">
+        <Photo src={factoryPhoto("factory-exterior")} />
+        <div className="location-copy"><Eyebrow>Factory location</Eyebrow><h2>Nantong, Jiangsu</h2><p>{site.address}</p>
+          <a href={site.googleMapsUrl} className="text-link" target="_blank" rel="noopener noreferrer"><MapPin className="ico" aria-hidden="true" />Open in Google Maps</a>
+        </div>
+      </div></div></section>
+      <CtaBand title="Talk to our technical team" description="Share the component drawing and the requirements you need reviewed." />
+    </InnerFrame>
   );
 }

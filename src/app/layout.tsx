@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
-import { FloatingCTA } from "@/components/floating-cta";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 import "./globals.css";
 
@@ -90,7 +89,6 @@ fbq('track', 'PageView');`}
           />
         </noscript>
         {children}
-        <FloatingCTA />
         <Suspense fallback={null}><AnalyticsTracker /></Suspense>
         <Analytics />
       </body>

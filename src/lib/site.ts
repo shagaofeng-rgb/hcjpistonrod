@@ -14,6 +14,7 @@ export const site = {
   tel: company.phone,
   telLabel: company.phoneLabel,
   whatsapp: company.whatsapp,
+  whatsappUrl: `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`,
   whatsappLabel: company.whatsappLabel,
   contact: "Sales Team",
   qq: company.qq,

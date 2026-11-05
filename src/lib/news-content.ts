@@ -129,7 +129,7 @@ async function getDatabaseBlog(slug?: string) {
 }
 
 const getCachedDatabaseNews = unstable_cache(
-  () => getDatabaseNews(),
+  (includeNoindex: boolean) => getDatabaseNews(undefined, includeNoindex),
   ["hcj", "published-news"],
   { revalidate: 300, tags: ["site:hcj-pistonrod:news"] },
 );
@@ -143,9 +143,10 @@ const getCachedDatabaseBlog = unstable_cache(
 export async function getPublishedNewsArticles(options?: { fresh?: boolean; includeNoindex?: boolean }) {
   if (!hasDatabaseConfig()) return [];
   try {
-    const databaseArticles = options?.includeNoindex
-      ? await getDatabaseNews(undefined, true)
-      : options?.fresh ? await getDatabaseNews() : await getCachedDatabaseNews();
+    const includeNoindex = options?.includeNoindex ?? false;
+    const databaseArticles = options?.fresh
+      ? await getDatabaseNews(undefined, includeNoindex)
+      : await getCachedDatabaseNews(includeNoindex);
     return databaseArticles.filter((article) => !newsToBlogRedirects[article.slug] && !historicalNoindexNewsSlugs.has(article.slug));
   } catch (error) {
     console.error("[news] database read failed", { message: error instanceof Error ? error.message : "unknown error" });
@@ -153,10 +154,12 @@ export async function getPublishedNewsArticles(options?: { fresh?: boolean; incl
   }
 }
 
-export async function getPublishedNewsArticle(slug: string) {
+export async function getPublishedNewsArticle(slug: string, options?: { fresh?: boolean }) {
   if (hasDatabaseConfig()) {
     try {
-      const rows = await getDatabaseNews(slug, true);
+      const rows = options?.fresh
+        ? await getDatabaseNews(slug, true)
+        : await getCachedDatabaseNews(true).catch(() => getDatabaseNews(slug, true));
       const article = rows.find((row) => row.slug === slug);
       if (article) return article;
     } catch (error) {
