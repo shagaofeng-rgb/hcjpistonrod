@@ -1,3 +1,4 @@
+import { industryEditions } from "./industryEditions";
 import type { NewsArticle } from "../../data/news";
 import { unstable_cache } from "next/cache";
 import { hasDatabaseConfig, query } from "@/lib/admin/db";
@@ -147,7 +148,10 @@ export async function getPublishedNewsArticles(options?: { fresh?: boolean; incl
     const databaseArticles = options?.fresh
       ? await getDatabaseNews(undefined, includeNoindex)
       : await getCachedDatabaseNews(includeNoindex);
-    return databaseArticles.filter((article) => !newsToBlogRedirects[article.slug] && !historicalNoindexNewsSlugs.has(article.slug));
+    const slugs = new Set(databaseArticles.map(article => article.slug));
+    return databaseArticles.concat(industryEditions.filter(item => !slugs.has(item.slug)))
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .filter((article) => !newsToBlogRedirects[article.slug] && !historicalNoindexNewsSlugs.has(article.slug));
   } catch (error) {
     console.error("[news] database read failed", { message: error instanceof Error ? error.message : "unknown error" });
     return [];
@@ -166,7 +170,7 @@ export async function getPublishedNewsArticle(slug: string, options?: { fresh?: 
       console.error("[news] article read failed", { slug, message: error instanceof Error ? error.message : "unknown error" });
     }
   }
-  return undefined;
+  return industryEditions.find(article => article.slug === slug);
 }
 
 export async function getPublishedBlogArticles() {
