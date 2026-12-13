@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "honed-tube-repair-stock-fleet",
+    "title": "A large hire fleet order raises a honed tube stock question",
+    "excerpt": "A repair shop can often group cylinder jobs by bore and material condition. The number of machines entering a fleet is a poor guide to tube stock by itself.",
+    "seoTitle": "A large hire fleet order raises a honed tube stock question",
+    "seoDescription": "A repair shop can often group cylinder jobs by bore and material condition. The number of machines entering a fleet is a poor guide to tube stock by itself.",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "category": "Industry News",
+    "author": "XIJIU",
+    "robots": "index, follow",
+    "geoSummary": "A repair shop can often group cylinder jobs by bore and material condition. The number of machines entering a fleet is a poor guide to tube stock by itself.",
+    "keyTakeaways": [
+      "Group approved repair drawings by delivery condition and finished bore.",
+      "Calculate the cost per usable piece after cutting."
+    ],
+    "image": "/editorial/honed-tube-repair-stock-fleet.webp",
+    "imageAlt": "A freshly honed cylinder tube on a wooden support showing its finished bore",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "Record £132 million order for almost 2,000 JCB machines",
+      "publisher": "JCB",
+      "url": "https://www.jcb.com/en-GB/explore/insight/news/2026/12/record-132-million-order-for-almost-2000-jcb-machines/",
+      "publishedAt": "2026-12-08T12:00:00Z",
+      "fetchedAt": "2026-12-13T10:15:00+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "honed-tube"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>On 8 December JCB announced a £132 million order covering nearly 2,000 machines for Morris Leslie Plant Hire. The manufacturer said deliveries through Scot JCB would span late 2026 and 2027. For an independent repair workshop, an expansion of that scale raises a question about which parts can share stock.</p><h2>When are two tubes really interchangeable?</h2><p>Imagine two repair drawings with the same nominal bore. One calls for a finished internal surface and the other leaves material for a final machining operation. A buyer who puts the two lengths on a single order line may get a tube that suits only one job.</p><p>At XIJIU we would start with a list of cylinder positions and approved drawing references. Group the requirements only after the engineer has reviewed the material grade, bore tolerance, wall dimensions, finish and delivery condition. Keep any unknown requirement visible against the individual drawing.</p><h2>How many usable pieces will a length yield?</h2><p>For our <a href=\"/products/honed-tube\"><strong>honed tube range</strong></a>, ask for a cutting proposal against the actual finished lengths. Two identical totals in metres may have different yields when the workshop allows for trimming, cutting losses and the smallest remnant it can use.</p><p>Ask suppliers to show usable pieces per stock length and the certificate or batch reference that follows each cut. Compare the cost per acceptable piece with the cost per metre. The JCB announcement provides market context and does not establish an XIJIU supply relationship.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "electric-excavator-chrome-rod-specification",
     "title": "A 155-tonne electric excavator puts the rod drawing in focus",
     "excerpt": "When a mining fleet adds an electric excavator, the cylinder drawing still governs a replacement rod order. Start with the cylinder position and revision.",
