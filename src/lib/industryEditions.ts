@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "combine-cylinder-piston-rod-end-drawing",
+    "title": "Matching a combine cylinder rod by its end details",
+    "excerpt": "Rod diameter and length narrow a parts search. The eye, thread and shoulder details tell a repair buyer which replacement drawing to send for approval.",
+    "seoTitle": "Matching a combine cylinder rod by its end details",
+    "seoDescription": "Rod diameter and length narrow a parts search. The eye, thread and shoulder details tell a repair buyer which replacement drawing to send for approval.",
+    "date": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "Rod diameter and length narrow a parts search. The eye, thread and shoulder details tell a repair buyer which replacement drawing to send for approval.",
+    "keyTakeaways": [
+      "Match the rod end and the piston end against a controlled drawing.",
+      "Confirm the revision and scope of supplied parts."
+    ],
+    "image": "/editorial/combine-cylinder-piston-rod-end-drawing.webp",
+    "imageAlt": "Polished cylinder rods with threaded ends and machined eyes on a bench near a combine",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "U.S. and Canadian Sales of Combines Decline in November 2026",
+      "publisher": "Association of Equipment Manufacturers",
+      "url": "https://newsroom.aem.org/us-and-canadian-sales-of-combines-decline-in-november-2026/",
+      "publishedAt": "2026-12-11T12:00:00Z",
+      "fetchedAt": "2026-12-14T15:46:51+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "piston-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>The Association of Equipment Manufacturers reported that US sales of new combines fell 13.8% in November from a year earlier. Sales figures describe new machines. A repair desk still needs to identify the cylinders fitted to the machines already in the field.</p><h2>Two similar rods arrive at the counter</h2><p>Imagine two parts tagged with the same combine model and rod diameter. One has an eye with a replaceable bush. The other drawing gives a bore dimension without saying whether a bush is included. A buyer who compares only the stated bore could be comparing the finished pin opening with the housing around it.</p><p>Mark the pin centre and the shoulder used as the length reference. At the opposite end, identify the thread designation and the surface the piston seats against. Keep these on one controlled drawing so each dimension has an unambiguous starting point.</p><h2>What does the price cover?</h2><p>In a XIJIU <a href=\"/products/piston-rod\"><strong>finished piston rod</strong></a> enquiry, specify whether the quotation covers the machined rod alone, an end fitting or a supplied bush as well. Attach the cylinder reference and the current approved drawing revision wherever available.</p><p>Ask each bidder to return that revision number and flag any missing dimensions. An old photograph can help distinguish two arrangements, but it cannot establish a thread pitch or a tolerance. Resolve those details with the equipment owner before accepting a substitution.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "honed-tube-repair-stock-fleet",
     "title": "A large hire fleet order raises a honed tube stock question",
     "excerpt": "A repair shop can often group cylinder jobs by bore and material condition. The number of machines entering a fleet is a poor guide to tube stock by itself.",
