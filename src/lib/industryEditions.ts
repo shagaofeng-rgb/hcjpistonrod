@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "excavator-rod-case-depth-chrome-thickness",
+    "title": "Excavator rods need two different surface measurements",
+    "excerpt": "A chrome thickness reading and an induction hardening depth describe different parts of a cylinder rod. Request a separate inspection result for each.",
+    "seoTitle": "Excavator rods need two different surface measurements",
+    "seoDescription": "A chrome thickness reading and an induction hardening depth describe different parts of a cylinder rod. Request a separate inspection result for each.",
+    "date": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "A chrome thickness reading and an induction hardening depth describe different parts of a cylinder rod. Request a separate inspection result for each.",
+    "keyTakeaways": [
+      "Specify case depth separately from hard chrome thickness.",
+      "Agree which portion of the rod the inspection record represents."
+    ],
+    "image": "/editorial/excavator-rod-case-depth-chrome-thickness.webp",
+    "imageAlt": "Chrome-plated cylinder rods and a cut section beside an inspection microscope with an excavator outside",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "JCB India Launches 230XT LC Tracked Excavator",
+      "publisher": "Passionate In Marketing",
+      "url": "https://www.passionateinmarketing.com/jcb-india-launches-the-230xt-lc-a-23-tonne-excavator-made-in-india/",
+      "publishedAt": "2026-12-14T12:00:00Z",
+      "fetchedAt": "2026-12-15T09:12:30+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "induction-hardened-chrome-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>Passionate In Marketing reported that JCB India launched the 23-tonne 230XT LC tracked excavator at its Pune factory. The machine announcement prompted a question for cylinder buyers reviewing replacement rod offers. What exactly does a supplier mean by a hardened surface?</p><h2>Start with a cross-section</h2><p>Picture a cut through a finished rod. At the outside is the deposited chrome layer. Under it is the steel, where induction treatment can produce a hardened zone. A coating measurement tells the buyer how much chrome is present at the test location. It leaves the depth of hardening in the steel unresolved.</p><p>Ask the drawing owner to identify the acceptance criteria for each feature. A case depth result needs a defined hardness criterion and test method. A plating result needs a location and a statement of whether the reading applies before or after final finishing.</p><h2>Which record follows the delivery?</h2><p>For a XIJIU <a href=\"/products/induction-hardened-chrome-rod\"><strong>Induction Hardened Chrome Rod</strong></a> enquiry, mark the working length and any ends that receive later machining. Ask the supplier to identify the test section and the batch it represents. A report from an unrelated diameter offers little evidence for the lot on order.</p><p>We would request a specimen inspection report before placing a repeat order. That exposes gaps in the paperwork while the parties can still agree the test scope. The launch report supplies no rod specifications for the JCB model.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "combine-cylinder-piston-rod-end-drawing",
     "title": "Matching a combine cylinder rod by its end details",
     "excerpt": "Rod diameter and length narrow a parts search. The eye, thread and shoulder details tell a repair buyer which replacement drawing to send for approval.",
