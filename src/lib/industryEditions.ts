@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "forklift-cylinder-tube-finished-bore",
+    "title": "Which diameter belongs on a forklift cylinder tube order?",
+    "excerpt": "Two cylinder tubes can share an outside diameter and have different bores. A repair buyer also needs the usable length after the ends are machined.",
+    "seoTitle": "Which diameter belongs on a forklift cylinder tube order?",
+    "seoDescription": "Two cylinder tubes can share an outside diameter and have different bores. A repair buyer also needs the usable length after the ends are machined.",
+    "date": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "Two cylinder tubes can share an outside diameter and have different bores. A repair buyer also needs the usable length after the ends are machined.",
+    "keyTakeaways": [
+      "Record the finished bore separately from the outside diameter.",
+      "Check which tube length is usable after machining."
+    ],
+    "image": "/editorial/forklift-cylinder-tube-finished-bore.webp",
+    "imageAlt": "Bright finished hydraulic cylinder tubes and a bore gauge with a yellow industrial vehicle behind",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "Bobcat Forklifts Power 24/7 Operations at Gioia Tauro Port",
+      "publisher": "LECTURA Press",
+      "url": "https://lectura.press/en/article/bobcat-forklifts-in-24-7-operation-at-the-gioia-tauro-port-hub/70294",
+      "publishedAt": "2026-12-10T12:00:00Z",
+      "fetchedAt": "2026-12-16T09:53:01+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "skived-and-roller-burnished-tube"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>Bobcat Europe reports in LECTURA Press that a five-year rental agreement covers 11 forklifts for the Italian port of Gioia Tauro. Six are diesel units and five are electric. That breakdown is useful for service planning. A repair shop ordering a cylinder tube needs the drawing for the particular truck.</p><h2>What does “100 mm tube” mean?</h2><p>Consider a stores entry marked only “100 mm tube”. If that figure came from a measurement across the outside, treating it as the finished bore would put the wrong dimension on the purchase order.</p><p>We would start with the truck identifier and the cylinder reference from the approved parts drawing. Record the bore and its tolerance in one field and the outside diameter in another. Keep the piston rod diameter on its own line.</p><h2>What length can the workshop use?</h2><p>For <a href=\"/products/skived-and-roller-burnished-tube\"><strong>skived and roller burnished tube</strong></a>, ask the supplier whether the quoted length covers the whole blank or the portion available for the finished barrel. The workshop may need stock at each end for machining.</p><p>A sketch showing the two finished end faces settles the question. It also gives the receiving team a reference if a second cylinder arrives from a similar truck with a different drawing revision.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "excavator-rod-case-depth-chrome-thickness",
     "title": "Excavator rods need two different surface measurements",
     "excerpt": "A chrome thickness reading and an induction hardening depth describe different parts of a cylinder rod. Request a separate inspection result for each.",
