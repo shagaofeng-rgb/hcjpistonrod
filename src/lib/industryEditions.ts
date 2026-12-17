@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "ck45-chrome-rod-shipping-marks",
+    "title": "How to trace a mark on a CK45 chrome rod after delivery",
+    "excerpt": "A photo of a closed crate cannot show how the rods sat inside it. Pair dispatch and arrival photos so buyers can trace a mark to a particular rod.",
+    "seoTitle": "How to trace a mark on a CK45 chrome rod after delivery",
+    "seoDescription": "A photo of a closed crate cannot show how the rods sat inside it. Pair dispatch and arrival photos so buyers can trace a mark to a particular rod.",
+    "date": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "A photo of a closed crate cannot show how the rods sat inside it. Pair dispatch and arrival photos so buyers can trace a mark to a particular rod.",
+    "keyTakeaways": [
+      "Photograph the packing before the crate is closed.",
+      "Identify the individual rod and location of each mark."
+    ],
+    "image": "/editorial/ck45-chrome-rod-shipping-marks.webp",
+    "imageAlt": "Chrome-plated rods separated by timber dividers in an open shipping crate",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "Volvo CE highlights Chinese supply chain importance during recent customer event",
+      "publisher": "International Mining",
+      "url": "https://im-mining.com/2026/12/16/volvo-ce-highlights-chinese-supply-chain-importance-during-recent-customer-event/",
+      "publishedAt": "2026-12-16",
+      "fetchedAt": "2026-12-17T09:17:41+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "ck45-chrome-plated-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>International Mining reported on 16 December that Volvo Construction Equipment hosted around 200 participants in Shanghai. One order mentioned in its account came from a dealer in Laos for two EC500 excavators and four SD120 compactors.</p><h2>What a spare parts buyer needs to see</h2><p>A crate of replacement rods can pass through several depots on its way to a workshop. When a workshop finds a line across a polished rod, a photograph of the outside of the box tells the supplier almost nothing about the surface inside.</p><p>We would give each rod a position in a simple packing sketch. For example, B3 could mean the third rod in the second layer. A photo taken before the next layer goes in can show the supports, dividers and rod ends together.</p><h2>Where to put the scale in the photograph</h2><p>For a <a href=\"/products/ck45-chrome-plated-rod\"><strong>CK45 Chrome Plated Rod</strong></a> shipment, ask for one view of the full rod and a close view of any mark with a scale alongside it. Measure its position from an agreed end so the two teams compare the same section.</p><p>A missing divider or a shift in the packing is worth recording. Neither alone proves when the mark appeared. The receiving report should distinguish what the photographs show from what remains uncertain.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "forklift-cylinder-tube-finished-bore",
     "title": "Which diameter belongs on a forklift cylinder tube order?",
     "excerpt": "Two cylinder tubes can share an outside diameter and have different bores. A repair buyer also needs the usable length after the ends are machined.",
