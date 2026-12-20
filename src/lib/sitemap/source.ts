@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+import { catalogTag, catalogVersion, hasCatalogHook } from "../catalog-policy";
 import { hasDatabaseConfig, query } from "@/lib/admin/db";
 import { site } from "@/lib/site";
 import { getSiteConfig } from "@/lib/news-automation/config";
@@ -32,7 +34,7 @@ type ArticleRow = { slug: string; content_channel: "news" | "blog"; status: stri
 
 async function databaseEntries() {
   const [productResult, categoryResult, articleResult] = await Promise.all([
-    query<ProductRow>(`select slug, status, robots, canonical_url, sitemap_enabled, published_at, updated_at from products_cms where deleted_at is null and status = 'published'`),
+    query<ProductRow>(`select slug, status, robots, canonical_url, sitemap_enabled, published_at, updated_at from products_cms where deleted_at is null and status = 'published' and published_at is not null and published_at <= now()`),
     query<CategoryRow>(`select slug, canonical_url, is_enabled, updated_at from product_categories_cms where deleted_at is null and is_enabled = true`),
     query<ArticleRow>(`select slug, content_channel, status, robots, canonical_url, published_at, updated_at from news_articles where deleted_at is null and site_id = $1 and content_channel in ('news', 'blog') and status = 'published' and published_at is not null and published_at <= now()`, [getSiteConfig().siteId]),
   ]);
@@ -58,7 +60,13 @@ async function databaseEntries() {
   return entries;
 }
 
-export async function getPublicSitemapEntries() {
+// Cache only successful reads. A transient failure must not persist an incomplete index.
+const publishedEntries = unstable_cache(databaseEntries, ["hcj-public-xml", catalogVersion], {
+  tags: [catalogTag, "site:" + getSiteConfig().siteId + ":news"],
+  revalidate: 300,
+});
+
+export async function getPublicSitemapEntries(fresh = false) {
   if (!hasDatabaseConfig()) {
     return {
       entries: sitePageEntries(),
@@ -67,7 +75,7 @@ export async function getPublicSitemapEntries() {
     };
   }
   try {
-    const entries = await databaseEntries();
+    const entries = await (fresh || !hasCatalogHook ? databaseEntries() : publishedEntries());
     return { entries: [...sitePageEntries(), ...entries], source: "database+site-pages" as const, warnings: [] as string[] };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown database sitemap error";

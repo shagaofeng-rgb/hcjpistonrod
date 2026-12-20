@@ -1,3 +1,4 @@
+import { catalogTag, catalogVersion, hasCatalogHook } from "./catalog-policy";
 import { unstable_cache } from "next/cache";
 import type { Product } from "../../data/products";
 import { hasDatabaseConfig, query } from "@/lib/admin/db";
@@ -76,9 +77,9 @@ async function databaseProducts() {
   return result.rows.map(toProduct);
 }
 
-const getCachedProducts = unstable_cache(databaseProducts, ["hcj", "published-products"], {
-  revalidate: 300,
-  tags: ["hcj-published-products"],
+const getCachedProducts = unstable_cache(databaseProducts, ["hcj", "published-products", catalogVersion], {
+  revalidate: hasCatalogHook ? 3600 : 300,
+  tags: [catalogTag],
 });
 
 export async function getPublishedProducts() {
