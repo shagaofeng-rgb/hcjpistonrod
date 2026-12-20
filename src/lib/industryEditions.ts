@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "piston-rod-thread-length-shoulder-drawing",
+    "title": "Where does the thread end on a finished piston rod?",
+    "excerpt": "Two machinists can agree on rod diameter and disagree on thread length. Show the shoulder and the length of fully formed thread separately.",
+    "seoTitle": "Where does the thread end on a finished piston rod?",
+    "seoDescription": "Two machinists can agree on rod diameter and disagree on thread length. Show the shoulder and the length of fully formed thread separately.",
+    "date": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "Two machinists can agree on rod diameter and disagree on thread length. Show the shoulder and the length of fully formed thread separately.",
+    "keyTakeaways": [
+      "Measure the shoulder from an identified face.",
+      "Give the required length of fully formed threads."
+    ],
+    "image": "/editorial/piston-rod-thread-length-shoulder-drawing.webp",
+    "imageAlt": "A polished hydraulic rod with a machined end on an inspection bench beside a micrometer",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "Finland’s Simola Receives 300-Tonne Tadano All-Terrain Crane",
+      "publisher": "Core Trade Update",
+      "url": "https://www.coretradeupdate.com/news/Mobile_Cranes/All_Terrain_Cranes/Finland_s_Simola_Receives_300_Tonne_Tadano_All_Terrain_Crane.html",
+      "publishedAt": "2026-12-17",
+      "fetchedAt": "2026-12-20T12:37:04+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "piston-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>Core Trade Update reported on 17 December that Finnish lifting company Nostopalvelu Simola had taken delivery of a Tadano AC 6.300-1 all-terrain crane. A new machine in a mixed fleet raises a familiar issue for parts teams.</p><h2>A measurement that looks complete</h2><p>Consider a workshop sending a supplier a photograph of a threaded rod end alongside a rule. The distance from the tip to the shoulder looks clear. Yet a chamfer at the tip and the thread run-out near the shoulder can occupy part of that distance.</p><p>One person may record the whole length of the reduced section. Another may measure only the portion with full threads. The two figures can differ even when both people are looking at the same part.</p><h2>What we need on the detail drawing</h2><p>For a <a href=\"/products/piston-rod\"><strong>Finished Piston Rod</strong></a> enquiry, we would ask for the thread designation, the required full thread length and a dimension to the shoulder from an identified face. Mark the relief or run-out on the same view.</p><p>The approved component drawing should settle any disagreement before machining. The crane delivery illustrates a fleet change only. It gives no dimensions for a replacement cylinder rod.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "ck45-chrome-rod-shipping-marks",
     "title": "How to trace a mark on a CK45 chrome rod after delivery",
     "excerpt": "A photo of a closed crate cannot show how the rods sat inside it. Pair dispatch and arrival photos so buyers can trace a mark to a particular rod.",
