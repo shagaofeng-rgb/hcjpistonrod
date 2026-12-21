@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "honed-tube-cylinder-attachment-identification",
+    "title": "Which cylinder does this honed tube drawing belong to?",
+    "excerpt": "Record the attachment number beside the loader model. The attachment may have moved from another machine.",
+    "seoTitle": "Which cylinder does this honed tube drawing belong to?",
+    "seoDescription": "Record the attachment number beside the loader model. The attachment may have moved from another machine.",
+    "date": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "Record the attachment number beside the loader model. The attachment may have moved from another machine.",
+    "keyTakeaways": [
+      "Identify the cylinder and attachment.",
+      "Give the blank and finished lengths separately."
+    ],
+    "image": "/editorial/honed-tube-cylinder-attachment-identification.webp",
+    "imageAlt": "Honed steel tubes and a bore gauge on a workbench with a loader bucket behind",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "Bobcat Showcases its 2026 Attachment, Implement and Light Compaction Releases",
+      "publisher": "Compact Equipment",
+      "url": "https://compactequip.com/attachments/bobcat-showcases-its-2026-attachment-implement-and-light-compaction-releases/",
+      "publishedAt": "2026-12-18",
+      "fetchedAt": "2026-12-21T09:27:26+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "honed-tube"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>On 18 December, Compact Equipment published Bobcat’s review of its 2026 releases, including new and updated attachments, implements and light compaction products.</p><h2>One carrier, two parts records</h2><p>Consider a loader with lift cylinders on the machine and a separate hydraulic cylinder on a removable attachment. A service ticket headed with the loader model alone could refer to either job.</p><p>A photograph of its identification plate and a note of the cylinder position help the parts team locate the relevant drawing before anyone orders steel.</p><h2>From the drawing to the tube order</h2><p>Our <a href=\"/products/honed-tube\"><strong>Honed Tube</strong></a> page lists steel tube for hydraulic cylinder barrels. Once the cylinder has been identified, specify the required bore, outside diameter, material and cut length against one drawing revision.</p><p>If the workshop expects to machine the ends, distinguish the blank length from the finished barrel length. A drawing for the finished part may leave the supplier guessing how much extra stock the machinist needs.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "piston-rod-thread-length-shoulder-drawing",
     "title": "Where does the thread end on a finished piston rod?",
     "excerpt": "Two machinists can agree on rod diameter and disagree on thread length. Show the shoulder and the length of fully formed thread separately.",
