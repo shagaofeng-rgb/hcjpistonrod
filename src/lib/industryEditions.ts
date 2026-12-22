@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "excavator-electric-actuator-chrome-rod-spares",
+    "title": "Does this excavator arm still use a hydraulic rod?",
+    "excerpt": "Identify the actuator at the joint before reordering a chrome rod. Two excavators doing similar work can move their arms in different ways.",
+    "seoTitle": "Does this excavator arm still use a hydraulic rod?",
+    "seoDescription": "Identify the actuator at the joint before reordering a chrome rod. Two excavators doing similar work can move their arms in different ways.",
+    "date": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "Identify the actuator at the joint before reordering a chrome rod. Two excavators doing similar work can move their arms in different ways.",
+    "keyTakeaways": [
+      "Confirm which actuator moves the arm.",
+      "Keep hydraulic rod orders with the original serial number."
+    ],
+    "image": "/editorial/excavator-electric-actuator-chrome-rod-spares.webp",
+    "imageAlt": "Two polished hydraulic piston rods and an open cylinder barrel in an excavator service workshop",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "从“造设备”到“建生态” 中联重科的物理AI“向新”实践",
+      "publisher": "Economic Information Daily via Sina Finance",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-21/doc-inkevhxf7948967.shtml",
+      "publishedAt": "2026-12-21",
+      "fetchedAt": "2026-12-22T09:16:35+08:00",
+      "language": "zh-CN",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "chrome-plated-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>A December 21 report in Economic Information Daily described two Zoomlion machines. The ZE20GE uses electric linear actuators in place of hydraulic cylinders, while the ZE145GUB is a hydraulic excavator.</p><h2>An old part number on a new job</h2><p>Suppose a depot replaces a small excavator but keeps the same asset number on the maintenance schedule. The parts system may still suggest the old boom cylinder repair kit when a mechanic opens a job under that number.</p><p>Check which machine serial number was in service on the date of the last repair. Then match the actuator at the reported position to the current parts drawing.</p><h2>How to mark a repeat order</h2><p>Where the drawing calls for a hydraulic piston rod, our <a href=\"/products/chrome-plated-rod\"><strong>Chrome Plated Rod</strong></a> range is a starting point for the material enquiry. Give the rod diameter, length, material and finish from that drawing.</p><p>Keep the old repair record attached to the retired serial number. It can still help another depot running the older machine without prompting the purchasing team to buy a rod for the replacement.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "honed-tube-cylinder-attachment-identification",
     "title": "Which cylinder does this honed tube drawing belong to?",
     "excerpt": "Record the attachment number beside the loader model. The attachment may have moved from another machine.",
