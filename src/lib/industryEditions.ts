@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "st52-honed-tube-cut-length-end-allowance",
+    "title": "What length should a shop order for ST52 honed tube?",
+    "excerpt": "Mark the delivery length and the finished barrel length separately so the supplier allows for end machining only once.",
+    "seoTitle": "What length should a shop order for ST52 honed tube?",
+    "seoDescription": "Mark the delivery length and the finished barrel length separately so the supplier allows for end machining only once.",
+    "date": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "Mark the delivery length and the finished barrel length separately so the supplier allows for end machining only once.",
+    "keyTakeaways": [
+      "Mark the delivery length on the cut list.",
+      "Check who allows for machining at each end."
+    ],
+    "image": "/editorial/st52-honed-tube-cut-length-end-allowance.webp",
+    "imageAlt": "Two honed cylinder tubes on V blocks with their finished bores visible",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "徐工挖机新能源布局迈向体系化",
+      "publisher": "Mysteel",
+      "url": "https://news.mysteel.com/a/26122410/65338512E66DB1A2.html",
+      "publishedAt": "2026-12-24",
+      "fetchedAt": "2026-12-26T09:14:25+08:00",
+      "language": "zh-CN",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "st52-honed-tube"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>On 24 December, Mysteel described the range of excavators XCMG displayed at bauma CHINA 2026, from a 1.9-tonne machine to an 87-tonne hydraulic excavator. Its report covered several drive configurations.</p><h2>Two lengths on one drawing</h2><p>A repair shop serving a mixed fleet may receive a finished barrel drawing from one customer and a cut list from another. Both sheets may label the column “length”. The shop needs to know which machining operations are still to come.</p><p>Take a hypothetical finished length of 800 mm. If the approved process leaves 3 mm for machining at each end, the blank measures 806 mm. A supplier cutting to 800 mm would leave no material for those operations.</p><h2>Who has already added the allowance?</h2><p>When requesting <a href=\"/products/st52-honed-tube\"><strong>ST52 honed tube</strong></a>, mark the finished dimension and the delivery length separately. Include the bore, outside diameter and tolerances from the approved component drawing.</p><p>Ask the supplier to return a cut list with the machining allowance shown once. The shop in this example chose 3 mm. Confirm the allowance for your own process.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "excavator-electric-actuator-chrome-rod-spares",
     "title": "Does this excavator arm still use a hydraulic rod?",
     "excerpt": "Identify the actuator at the joint before reordering a chrome rod. Two excavators doing similar work can move their arms in different ways.",
