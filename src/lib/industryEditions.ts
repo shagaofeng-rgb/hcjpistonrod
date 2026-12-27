@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "st52-honed-tube-bore-wall-thickness",
+    "title": "How much can the wall vary on two ST52 tubes of equal diameter?",
+    "excerpt": "A stock note that gives only the outside diameter leaves a cylinder shop guessing how much steel surrounds the finished bore.",
+    "seoTitle": "How much can the wall vary on two ST52 tubes of equal diameter?",
+    "seoDescription": "A stock note that gives only the outside diameter leaves a cylinder shop guessing how much steel surrounds the finished bore.",
+    "date": "2026-12-27",
+    "updatedAt": "2026-12-27",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "A stock note that gives only the outside diameter leaves a cylinder shop guessing how much steel surrounds the finished bore.",
+    "keyTakeaways": [
+      "Ask for the finished bore and the outside diameter.",
+      "Confirm the machining allowance with the cylinder shop."
+    ],
+    "image": "/editorial/st52-honed-tube-bore-wall-thickness.webp",
+    "imageAlt": "Two machined steel tubes on V blocks with a dial bore gauge on the bench",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "风雪高原见真章！山河智能挖掘机批量发运，奔赴雪域施工一线-工程机械品牌网",
+      "publisher": "工程机械品牌网",
+      "url": "https://www.ccm-1.com/news/9466.html",
+      "publishedAt": "2026-12-24",
+      "fetchedAt": "2026-12-27T09:27:20+08:00",
+      "language": "zh-CN",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "st52-honed-tube"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>On December 24, Engineering Machinery Brand Network reported that Sunward had dispatched a batch of SWE400F and SWE60F excavators for work in Tibet. The dispatch identifies two machine models. A cylinder shop still needs the drawing for the part on order.</p><h2>What a short stock description hides</h2><p>Suppose a workshop receives an enquiry for <a href=\"/products/st52-honed-tube\"><strong>ST52 honed tube</strong></a> with an outside diameter of 120 mm. One drawing calls for a 100 mm bore. Another specifies 104 mm. A buyer searching by the outside dimension alone will see the same match twice.</p><p>For a concentric tube, subtract the inside diameter from the outside diameter and halve the difference. The nominal walls in this example are 10 mm and 8 mm respectively. Neither dimension comes from the excavators in the report.</p><h2>Which dimension is finished?</h2><p>We would ask for the drawing revision and the required bore at delivery. A shop that plans to finish the bore in house needs to say how much material it expects to remove.</p><p>Keep the specified tolerances and surface finish with that drawing. These nominal figures help distinguish stock items. They cannot establish working pressure or interchangeability.</p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "st52-honed-tube-cut-length-end-allowance",
     "title": "What length should a shop order for ST52 honed tube?",
     "excerpt": "Mark the delivery length and the finished barrel length separately so the supplier allows for end machining only once.",
