@@ -63,7 +63,8 @@ export default async function NewsDetailPage({ params }: Props) {
     description: article.excerpt,
     image: new URL(article.image, site.domain).href,
     datePublished: `${article.date}T00:00:00+08:00`,
-    dateModified: `${article.updatedAt}T08:00:00+08:00`,
+    inLanguage: "en",
+    dateModified: article.updatedAt.includes("T") ? article.updatedAt : `${article.updatedAt}T08:00:00+08:00`,
     author: { "@type": "Organization", name: article.author },
     publisher: {
       "@type": "Organization",

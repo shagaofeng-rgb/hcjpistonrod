@@ -8,7 +8,7 @@ export const industryEditions: NewsArticle[] = [
     "seoTitle": "Specifying the delivery bore on an ST52 honed tube order",
     "seoDescription": "A storekeeper can find two tubes marked 120 mm OD. Which one should go to the cylinder shop? The bore on the drawing settles only part of that question.",
     "date": "2026-12-27",
-    "updatedAt": "2026-12-27",
+    "updatedAt": "2026-12-27T11:24:40+08:00",
     "category": "Industry News",
     "author": "XIJIU Intelligent Equipment",
     "robots": "index, follow",
