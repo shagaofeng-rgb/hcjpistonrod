@@ -3,19 +3,19 @@ import type { NewsArticle } from "../../data/news";
 export const industryEditions: NewsArticle[] = [
   {
     "slug": "st52-honed-tube-bore-wall-thickness",
-    "title": "How much can the wall vary on two ST52 tubes of equal diameter?",
-    "excerpt": "A stock note that gives only the outside diameter leaves a cylinder shop guessing how much steel surrounds the finished bore.",
-    "seoTitle": "How much can the wall vary on two ST52 tubes of equal diameter?",
-    "seoDescription": "A stock note that gives only the outside diameter leaves a cylinder shop guessing how much steel surrounds the finished bore.",
+    "title": "Specifying the delivery bore on an ST52 honed tube order",
+    "excerpt": "A storekeeper can find two tubes marked 120 mm OD. Which one should go to the cylinder shop? The bore on the drawing settles only part of that question.",
+    "seoTitle": "Specifying the delivery bore on an ST52 honed tube order",
+    "seoDescription": "A storekeeper can find two tubes marked 120 mm OD. Which one should go to the cylinder shop? The bore on the drawing settles only part of that question.",
     "date": "2026-12-27",
     "updatedAt": "2026-12-27",
     "category": "Industry News",
     "author": "XIJIU Intelligent Equipment",
     "robots": "index, follow",
-    "geoSummary": "A stock note that gives only the outside diameter leaves a cylinder shop guessing how much steel surrounds the finished bore.",
+    "geoSummary": "A storekeeper can find two tubes marked 120 mm OD. Which one should go to the cylinder shop? The bore on the drawing settles only part of that question.",
     "keyTakeaways": [
-      "Ask for the finished bore and the outside diameter.",
-      "Confirm the machining allowance with the cylinder shop."
+      "Mark the bore required at delivery on the tube drawing.",
+      "State the final bore separately if the workshop plans to machine it."
     ],
     "image": "/editorial/st52-honed-tube-bore-wall-thickness.webp",
     "imageAlt": "Two machined steel tubes on V blocks with a dial bore gauge on the bench",
@@ -35,7 +35,7 @@ export const industryEditions: NewsArticle[] = [
     ],
     "sections": [],
     "faqs": [],
-    "bodyHtml": "<p>On December 24, Engineering Machinery Brand Network reported that Sunward had dispatched a batch of SWE400F and SWE60F excavators for work in Tibet. The dispatch identifies two machine models. A cylinder shop still needs the drawing for the part on order.</p><h2>What a short stock description hides</h2><p>Suppose a workshop receives an enquiry for <a href=\"/products/st52-honed-tube\"><strong>ST52 honed tube</strong></a> with an outside diameter of 120 mm. One drawing calls for a 100 mm bore. Another specifies 104 mm. A buyer searching by the outside dimension alone will see the same match twice.</p><p>For a concentric tube, subtract the inside diameter from the outside diameter and halve the difference. The nominal walls in this example are 10 mm and 8 mm respectively. Neither dimension comes from the excavators in the report.</p><h2>Which dimension is finished?</h2><p>We would ask for the drawing revision and the required bore at delivery. A shop that plans to finish the bore in house needs to say how much material it expects to remove.</p><p>Keep the specified tolerances and surface finish with that drawing. These nominal figures help distinguish stock items. They cannot establish working pressure or interchangeability.</p>",
+    "bodyHtml": "<p>On December 24, Engineering Machinery Brand Network reported that Sunward had dispatched SWE400F and SWE60F excavators for work in Tibet. A machine model helps locate the right service records. The cylinder drawing is where a replacement barrel order starts.</p><h2>One stock diameter, two different walls</h2><p>Consider two unrelated barrel drawings. Both drawings specify a 120 mm outside diameter. One calls for a 100 mm bore and the other for 104 mm. Subtract the bore from the outside diameter and divide by two. For concentric tubes the nominal walls are 10 mm and 8 mm.</p><p>Those dimensions illustrate the arithmetic. They are unrelated to the machines in the report and say nothing about allowable pressure.</p><h2>The dimension XIJIU needs at delivery</h2><p>Our <a href=\"/products/st52-honed-tube\"><strong>ST52 honed tube</strong></a> is quoted to the bore condition, geometry and cut length on the order. If your machinist will finish the bore in house, mark the delivery diameter separately from the final diameter. Otherwise two suppliers may price different amounts of machining against the same drawing.</p><p>Send the drawing revision, ID and OD tolerances, surface finish, cut lengths and quantities. Please flag any finishing allowance you want left for the workshop.</p><p><a href=\"/contact?product=st52-honed-tube\"><strong>Request a tube quote from your drawing</strong></a></p>",
     "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
   },
   {
