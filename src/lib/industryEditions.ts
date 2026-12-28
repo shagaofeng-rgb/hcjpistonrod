@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "ck45-rod-cylinder-sensor-drawing",
+    "title": "Ordering a CK45 piston rod for a sensor-equipped cylinder",
+    "excerpt": "Two rear support cylinders share the same three figures on a purchasing list. One line includes a sensor. Before ordering a replacement rod, open both drawings.",
+    "seoTitle": "Ordering a CK45 piston rod for a sensor-equipped cylinder",
+    "seoDescription": "Two rear support cylinders share the same three figures on a purchasing list. One line includes a sensor. Before ordering a replacement rod, open both drawings.",
+    "date": "2026-12-28",
+    "updatedAt": "2026-12-28T09:22:59+08:00",
+    "category": "Industry News",
+    "author": "XIJIU Intelligent Equipment",
+    "robots": "index, follow",
+    "geoSummary": "Two rear support cylinders share the same three figures on a purchasing list. One line includes a sensor. Before ordering a replacement rod, open both drawings.",
+    "keyTakeaways": [
+      "Compare both rod drawings, including the sensor detail.",
+      "Price any machining differences separately."
+    ],
+    "image": "/editorial/ck45-rod-cylinder-sensor-drawing.webp",
+    "imageAlt": "A machined chrome rod on V blocks beside a dimension drawing",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "山西天地煤机装备有限公司 2026年12月第五批油缸类物料采购公告",
+      "publisher": "China Coal Technology and Engineering Group procurement portal",
+      "url": "https://cg.ccteg.cn/cms/channel/ywgg2hw/95893.htm",
+      "publishedAt": "2026-12-26",
+      "fetchedAt": "2026-12-28T09:22:59+08:00",
+      "language": "zh-CN",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "ck45-chrome-plated-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>Shanxi Tiandi Coal Mining Machinery’s December 26 procurement notice lists a 26JL0805 rear support cylinder and a 26JL0805C version with a sensor. Both entries show 160/250/305. The notice lists assemblies and gives no basis for assuming their rods are interchangeable.</p><h2>Where the suffix matters</h2><p>One design might use an external sensor. Another might need an internal bore or a machined feature at one end. Check the assembly section before pricing either rod. The list doesn’t show where the sensor sits.</p><p>For a repair drawing that specifies CK45 and hard chrome, our <a href=\"/products/ck45-chrome-plated-rod\"><strong>CK45 chrome plated rod</strong></a> can be quoted with end machining to the drawing. If the bore is still under review, ask for the blank and the machining as separate prices.</p><h2>Give the machine shop a revision it can use</h2><p>Mark the finished outside diameter, coating requirement and end details on the rod drawing. Where a bore is specified, include its depth, diameter and reference face. A section view is useful when a thread and a bore share the same end.</p><p>Send XIJIU the revision number and quantity for each version. If the two drawings really are identical, we can review them as a common part before pricing the batch.</p><p><a href=\"/contact?product=ck45-chrome-plated-rod\"><strong>Request a machined rod quote</strong></a></p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "st52-honed-tube-bore-wall-thickness",
     "title": "Specifying the delivery bore on an ST52 honed tube order",
     "excerpt": "A storekeeper can find two tubes marked 120 mm OD. Which one should go to the cylinder shop? The bore on the drawing settles only part of that question.",
