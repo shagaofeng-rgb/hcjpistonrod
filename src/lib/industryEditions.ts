@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "laser-cladding-or-replacement-cylinder-rod",
+    "title": "A rod repair tender and the price of a new chrome rod",
+    "excerpt": "One supplier prices the worn surface. The next quotes a finished piston rod. Putting the lower figure straight onto the purchase order could leave part of the job unpriced.",
+    "seoTitle": "A rod repair tender and the price of a new chrome rod",
+    "seoDescription": "One supplier prices the worn surface. The next quotes a finished piston rod. Putting the lower figure straight onto the purchase order could leave part of the job unpriced.",
+    "date": "2026-12-29",
+    "updatedAt": "2026-12-29T10:47:12+08:00",
+    "category": "Industry News",
+    "author": "XIJIU",
+    "robots": "index, follow",
+    "geoSummary": "One supplier prices the worn surface. The next quotes a finished piston rod. Putting the lower figure straight onto the purchase order could leave part of the job unpriced.",
+    "keyTakeaways": [
+      "Compare a finished replacement with a finished repair.",
+      "Check both the hardened layer and the chrome specification."
+    ],
+    "image": "/editorial/laser-cladding-or-replacement-cylinder-rod.webp",
+    "imageAlt": "Worn hydraulic piston rod supported on inspection blocks beside a micrometer",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "陕西万华煤矿装备制造有限公司液压支架立柱千斤顶活塞杆外圆激光熔覆修复入围谈判采购项目谈判公告",
+      "publisher": "Qianlima procurement notice for Shaanxi Wanhua",
+      "url": "https://sd.qianlima.com/zbcontent-659069507.html",
+      "publishedAt": "2026-12-20",
+      "fetchedAt": "2026-12-29T10:47:12+08:00",
+      "language": "zh-CN",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "induction-hardened-chrome-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>A 20 December procurement notice for Shaanxi Wanhua specified laser cladding on the outside of hydraulic support rods. The scope was repair work. A cylinder shop weighing up a replacement would need a different set of dimensions.</p><h2>Which parts of the rod are you keeping?</h2><p>A repair offer starts with an existing part. Ask the repairer what condition the core and ends must be in, what final grinding is included and which checks come with the finished surface.</p><p>For a new part, XIJIU’s <a href=\"/products/induction-hardened-chrome-rod\"><strong>Induction Hardened Chrome Rod</strong></a> combines an induction-hardened surface with hard chrome plating. We can review end machining against a drawing. This option belongs on the comparison sheet only if the design permits that material and surface treatment.</p><h2>Price the same handover point</h2><p>Suppose the repair quote covers a finished rod ready for inspection and the replacement quote covers straight stock. Add the end work and inspection to the second offer before comparing totals.</p><p>Send the finished diameter, length, end details and specified hardened layer and chrome requirements. Ask us to identify the machining and inspection included in the replacement price.</p><p><a href=\"/contact?product=induction-hardened-chrome-rod\"><strong>Request a replacement rod quote</strong></a></p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "ck45-rod-cylinder-sensor-drawing",
     "title": "Ordering a CK45 piston rod for a sensor-equipped cylinder",
     "excerpt": "Two rear support cylinders share the same three figures on a purchasing list. One line includes a sensor. Before ordering a replacement rod, open both drawings.",
