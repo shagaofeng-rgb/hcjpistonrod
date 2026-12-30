@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "srb-cylinder-tube-bore-repair-diameter",
+    "title": "Can you order an SRB tube from a jack’s stated diameter?",
+    "excerpt": "A repair notice lists 6,400 mm in length and 250 mm in diameter. Which of those dimensions can a workshop use to order a cylinder tube?",
+    "seoTitle": "Can you order an SRB tube from a jack’s stated diameter?",
+    "seoDescription": "A repair notice lists 6,400 mm in length and 250 mm in diameter. Which of those dimensions can a workshop use to order a cylinder tube?",
+    "date": "2026-12-30",
+    "updatedAt": "2026-12-30T10:34:23+08:00",
+    "category": "Industry News",
+    "author": "XIJIU",
+    "robots": "index, follow",
+    "geoSummary": "A repair notice lists 6,400 mm in length and 250 mm in diameter. Which of those dimensions can a workshop use to order a cylinder tube?",
+    "keyTakeaways": [
+      "Check which diameter the repair notice describes.",
+      "Specify the bore tolerance and separate tube cut length."
+    ],
+    "image": "/editorial/srb-cylinder-tube-bore-repair-diameter.webp",
+    "imageAlt": "Polished bore of a thick-walled steel cylinder tube resting on a V-block",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "平煤股份十一矿拉移千斤顶修理采购公告",
+      "publisher": "Pingdingshan Tianan Coal Mining No. 11 Mine via Yifangbao",
+      "url": "https://www.yfbzb.com/inviteBid/detail/20261204_654113213.html",
+      "publishedAt": "2026-12-04",
+      "fetchedAt": "2026-12-30T10:34:23+08:00",
+      "language": "zh-CN",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "skived-and-roller-burnished-tube"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>On 4 December, a notice from No. 11 Mine in Pingdingshan, Henan, reproduced by Yifangbao, described ten hydraulic support jacks with worn rod plating and grooves in the barrels. The notice sought repairs. Its summary gives no finished bore tolerance.</p><h2>Which surface does 250 mm describe?</h2><p>The repair shop needs the cylinder drawing to establish whether the quoted diameter applies to the bore, outside of the barrel or another feature. A reading across a worn groove can’t establish the original bore size either.</p><p>If inspection calls for a replacement barrel, XIJIU’s <a href=\"/products/skived-and-roller-burnished-tube\"><strong>skived and roller burnished tube</strong></a> is supplied against a drawing. The skiving and burnishing apply to the inside surface. The outside diameter and wall still need specifying.</p><h2>Separate the jack length from the cut length</h2><p>The length of an assembled jack can include end fittings and an exposed rod. Mark the tube faces on the drawing and show which ends the workshop will machine after delivery.</p><p>Send the finished bore and tolerance, outside diameter, material grade and required delivery length. If the existing barrel can be retained, leave a new tube off the repair order.</p><p><a href=\"/contact?product=skived-and-roller-burnished-tube\"><strong>Request an SRB tube quote</strong></a></p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "laser-cladding-or-replacement-cylinder-rod",
     "title": "A rod repair tender and the price of a new chrome rod",
     "excerpt": "One supplier prices the worn surface. The next quotes a finished piston rod. Putting the lower figure straight onto the purchase order could leave part of the job unpriced.",
