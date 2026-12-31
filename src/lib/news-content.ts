@@ -131,8 +131,10 @@ async function getDatabaseBlog(slug?: string) {
 
 const getCachedDatabaseNews = unstable_cache(
   (includeNoindex: boolean) => getDatabaseNews(undefined, includeNoindex),
-  ["hcj", "published-news"],
-  { revalidate: 300, tags: ["site:hcj-pistonrod:news"] },
+  // Only News uses the repository's site-specific publication tag.
+  // Git editions are merged outside this cache. Blog sync stays independent.
+  ["hcj", "published-news-v2", getSiteConfig().siteId],
+  { revalidate: 3600, tags: [`site:${getSiteConfig().siteId}:news`] },
 );
 
 const getCachedDatabaseBlog = unstable_cache(
@@ -141,7 +143,7 @@ const getCachedDatabaseBlog = unstable_cache(
   { revalidate: 300, tags: ["site:hcj-pistonrod:blog"] },
 );
 
-export async function getPublishedNewsArticles(options?: { fresh?: boolean; includeNoindex?: boolean }) {
+export async function getPublishedNewsArticles(options?: { fresh?: boolean; includeNoindex?: boolean; strict?: boolean }) {
   if (!hasDatabaseConfig()) return [];
   try {
     const includeNoindex = options?.includeNoindex ?? false;
@@ -153,6 +155,7 @@ export async function getPublishedNewsArticles(options?: { fresh?: boolean; incl
       .sort((a, b) => b.date.localeCompare(a.date))
       .filter((article) => !newsToBlogRedirects[article.slug] && !historicalNoindexNewsSlugs.has(article.slug));
   } catch (error) {
+    if (options?.strict) throw error;
     console.error("[news] database read failed", { message: error instanceof Error ? error.message : "unknown error" });
     return [];
   }
