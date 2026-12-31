@@ -81,11 +81,12 @@ const getCachedProducts = unstable_cache(databaseProducts, ["hcj", "published-pr
   tags: ["hcj-published-products"],
 });
 
-export async function getPublishedProducts() {
+export async function getPublishedProducts(options?: { strict?: boolean }) {
   if (!hasDatabaseConfig()) return [];
   try {
     return await getCachedProducts();
   } catch (error) {
+    if (options?.strict) throw error;
     console.error("[products] CMS read failed", { message: error instanceof Error ? error.message : "unknown error" });
     return [];
   }

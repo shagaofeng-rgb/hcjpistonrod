@@ -15,7 +15,8 @@ import { Header } from "@/components/header";
 import { Hero } from "@/components/hero-slider";
 import { site } from "@/lib/site";
 
-export const revalidate = 300;
+// All displayed content on this landing page ships with the repository.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Piston Rod, Hard Chrome Plated Rod & Honed Tube Manufacturer | XIJIU",

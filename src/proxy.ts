@@ -25,6 +25,19 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(canonicalUrl, 308);
   }
 
+  if (pathname === "/contact-results" || pathname === "/news-results") {
+    return new NextResponse(null, { status: 404 });
+  }
+  if (request.method === "GET" || request.method === "HEAD") {
+    const query = request.nextUrl.searchParams;
+    if ((pathname === "/contact" && query.has("product")) ||
+        (pathname === "/news" && query.has("category"))) {
+      const target = request.nextUrl.clone();
+      target.pathname = pathname + "-results";
+      return NextResponse.rewrite(target);
+    }
+  }
+
   if (!pathname.startsWith("/admin") || pathname === "/admin/login" || pathname === "/admin/setup") return NextResponse.next();
 
   const session = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
