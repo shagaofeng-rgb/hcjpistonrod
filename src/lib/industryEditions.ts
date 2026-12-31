@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "finished-piston-rod-drawing-revision-order",
+    "title": "Ordering two finished piston rods from a parts list",
+    "excerpt": "A parts list calls for two rods and twelve swing cylinders. Which lines can a rod shop quote, and where does it need a drawing?",
+    "seoTitle": "Ordering two finished piston rods from a parts list",
+    "seoDescription": "A parts list calls for two rods and twelve swing cylinders. Which lines can a rod shop quote, and where does it need a drawing?",
+    "date": "2026-12-31",
+    "updatedAt": "2026-12-31T09:19:38+08:00",
+    "category": "Industry News",
+    "author": "XIJIU",
+    "robots": "index, follow",
+    "geoSummary": "A parts list calls for two rods and twelve swing cylinders. Which lines can a rod shop quote, and where does it need a drawing?",
+    "keyTakeaways": [
+      "Match the part code to the latest drawing revision.",
+      "Separate finished rods from complete cylinder assemblies."
+    ],
+    "image": "/editorial/finished-piston-rod-drawing-revision-order.webp",
+    "imageAlt": "Two polished steel piston rods with stepped shoulders and machined threads resting on blocks",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "【山西天地煤机】2026年12月三批油缸类物料采购公告项目公告",
+      "publisher": "China Coal Technology and Engineering Group procurement platform",
+      "url": "https://cg.ccteg.cn/cms/channel/ywgg2hw/95321.htm",
+      "publishedAt": "2026-12-20",
+      "fetchedAt": "2026-12-31T09:19:38+08:00",
+      "language": "zh-CN",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "piston-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>Shanxi Tiandi Coal Mining Machinery’s 20 December 2026 procurement notice lists two piston rods under reference 70SC0301-2. The next item is a batch of twelve swing cylinders. The notice specifies delivery to Taiyuan and a 30-day supply period after contract signing.</p><h2>What would you receive against that code?</h2><p>For the two rods, we’d price a <a href=\"/products/piston-rod\"><strong>finished piston rod</strong></a> once the buyer confirms the drawing revision. Our shop can review threads, shoulders and grooves against that drawing. A reference number on its own leaves the material and surface specification open.</p><p>A shop that already has the fixtures to cut both ends may only want chrome-plated stock. In that case the buyer needs a cut length with machining allowance. A maintenance crew expecting a part ready for assembly needs the finished length and end details inspected.</p><h2>Keep the cylinder lines separate</h2><p>A price for two machined rods leaves out the barrels, pistons, seals and assembly work on the swing cylinders. Separating the lines also makes the delivery comparison fair. A bar can arrive well before the workshop has a usable spare.</p><p>Quote the reference and revision in your enquiry, along with quantity, material, surface requirements and destination. Say which machining and inspection steps you expect us to include.</p><p><a href=\"/contact?product=piston-rod\"><strong>Request a finished rod quote</strong></a></p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "srb-cylinder-tube-bore-repair-diameter",
     "title": "Can you order an SRB tube from a jack’s stated diameter?",
     "excerpt": "A repair notice lists 6,400 mm in length and 250 mm in diameter. Which of those dimensions can a workshop use to order a cylinder tube?",
