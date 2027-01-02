@@ -1,3 +1,4 @@
+import { hasCatalogHook } from "../catalog-policy";
 import { createHash } from "node:crypto";
 import type { PoolClient } from "pg";
 import { getPool, hasDatabaseConfig } from "@/lib/admin/db";
@@ -19,8 +20,8 @@ export function releaseInMemorySitemapLock() {
   globalState.__hcjSitemapMaintenance = false;
 }
 
-export async function getSitemapBundle() {
-  const source = await getPublicSitemapEntries();
+export async function getSitemapBundle(fresh = false) {
+  const source = await getPublicSitemapEntries(fresh);
   const entries = dedupeEntries(source.entries);
   const documents = buildSitemapDocuments(entries);
   const newsEntries = entries.filter((entry) => entry.kind === "news");
@@ -113,7 +114,7 @@ export async function runSitemapMaintenance(options: SitemapMaintenanceOptions) 
     const databaseLock = await acquireDatabaseLock();
     if (databaseLock === false) return { ok: false, skipped: true, reason: "locked", message: "Another sitemap worker holds the database lock" };
     client = databaseLock;
-    const bundle = await getSitemapBundle();
+    const bundle = await getSitemapBundle(true);
     const manifestHash = hashManifest(bundle.entries);
     let previousEntries: Pick<SitemapEntry, "loc" | "lastmod">[] = [];
     let previousHash: string | null = null;
@@ -206,7 +207,7 @@ export function xmlResponse(xml: string, cacheSeconds = 300) {
   return new Response(xml, {
     headers: {
       "content-type": "application/xml; charset=utf-8",
-      "cache-control": `public, max-age=0, s-maxage=${cacheSeconds}, stale-while-revalidate=86400`,
+      "cache-control": hasCatalogHook ? "private, no-store" : `public, max-age=0, s-maxage=${cacheSeconds}, stale-while-revalidate=86400`,
       "x-content-type-options": "nosniff",
     },
   });

@@ -259,8 +259,17 @@ async function syncSystemState(client: PoolClient) {
 }
 
 async function main() {
+  const secret = process.env.CATALOG_REVALIDATE_SECRET;
+  const origin = process.env.CATALOG_REVALIDATE_ORIGIN;
+  if (secret || origin) {
+    if (!secret || secret.length < 32 || !origin || (origin !== company.domain &&
+        !/^https:\/\/hcjpistonrod-[a-z0-9]+-davidsha\.vercel\.app$/.test(origin))) {
+      throw new Error("Set both the catalog secret and the matching HCJ deployment origin before syncing.");
+    }
+  }
   const pool = new Pool({ connectionString: requiredEnv("DATABASE_URL") });
   const client = await pool.connect();
+  let committed = false;
   try {
     await client.query("begin");
     const mediaIds = await syncMedia(client);
@@ -269,6 +278,14 @@ async function main() {
     await syncBlogArticles(client);
     await syncSystemState(client);
     await client.query("commit");
+    committed = true;
+    if (secret && origin) {
+      const response = await fetch(new URL("/api/revalidate/catalog", origin), {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(15000),
+        headers: { Authorization: "Bearer " + secret },
+      });
+      if (!response.ok) throw new Error("Catalog committed, cache refresh failed. Retry the refresh before serving updates.");
+    }
     const counts = await client.query(
       `select
         (select count(*)::int from product_categories_cms where deleted_at is null) categories,
@@ -278,7 +295,7 @@ async function main() {
     );
     console.log(JSON.stringify({ ok: true, ...counts.rows[0] }, null, 2));
   } catch (error) {
-    await client.query("rollback");
+    if (!committed) await client.query("rollback");
     throw error;
   } finally {
     client.release();
