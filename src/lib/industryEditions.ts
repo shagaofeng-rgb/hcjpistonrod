@@ -2,6 +2,43 @@ import type { NewsArticle } from "../../data/news";
 
 export const industryEditions: NewsArticle[] = [
   {
+    "slug": "hydraulic-rod-duplex-steel-or-induction-hardening",
+    "title": "Can a hardened chrome rod replace a duplex cylinder rod?",
+    "excerpt": "A matching diameter can hide a material change. A dam gate replacement shows why the steel grade belongs on the first page of a rod enquiry.",
+    "seoTitle": "Can a hardened chrome rod replace a duplex cylinder rod?",
+    "seoDescription": "A matching diameter can hide a material change. A dam gate replacement shows why the steel grade belongs on the first page of a rod enquiry.",
+    "date": "2027-01-02",
+    "updatedAt": "2027-01-02T10:02:40+08:00",
+    "category": "Industry News",
+    "author": "XIJIU",
+    "robots": "index, follow",
+    "geoSummary": "A matching diameter can hide a material change. A dam gate replacement shows why the steel grade belongs on the first page of a rod enquiry.",
+    "keyTakeaways": [
+      "Keep the base steel grade on the enquiry.",
+      "Confirm any change in material with the designer."
+    ],
+    "image": "/editorial/hydraulic-rod-duplex-steel-or-induction-hardening.webp",
+    "imageAlt": "Machined cylinder rod on padded supports beside a material sample in a machine shop",
+    "imageAttribution": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.",
+    "source": {
+      "title": "Burrinjuck Dam Emergency Gate Cylinders Ready to Ship",
+      "publisher": "Delta Hydraulics",
+      "url": "https://delhyd.com.au/news-95.html",
+      "publishedAt": "2026-10-21",
+      "fetchedAt": "2027-01-02T10:02:40+08:00",
+      "language": "en",
+      "author": "",
+      "type": "external"
+    },
+    "relatedProducts": [
+      "induction-hardened-chrome-rod"
+    ],
+    "sections": [],
+    "faqs": [],
+    "bodyHtml": "<p>On 21 October 2026, Delta Hydraulics said two replacement cylinders for the emergency gates at Australia’s Burrinjuck Dam were ready to ship. It listed a 360 mm bore, a 320 mm rod in 2205 duplex stainless steel and a stroke of 3,385 mm.</p><h2>Keep 2205 on the drawing</h2><p>We’d flag the steel grade before pricing any alternative. The 320 mm figure tells a machinist the rod diameter. The grade tells the buyer which steel the designer chose. Neither figure establishes an acceptable substitute.</p><p>XIJIU’s <a href=\"/products/induction-hardened-chrome-rod\"><strong>Induction Hardened Chrome Rod</strong></a> combines a hardened surface with hard chrome. Our listing covers CK45, ST52 and alloy grades by requirement. It gives no basis for treating one of those options as equivalent to a specified 2205 rod.</p><h2>Where a hardened rod does belong</h2><p>On a different cylinder whose drawing calls for induction hardening, ask for the hardness and case depth along with the finished plated diameter. A chrome thickness alone leaves the hardening requirement open.</p><p>Send the approved grade, finished length, tolerances and surface requirements for a material review. Mark any proposed alternative separately so the original drawing remains the basis for quotation.</p><p><a href=\"/contact?product=induction-hardened-chrome-rod\"><strong>Get a rod material review</strong></a></p>",
+    "editorialDisclaimer": "Independent XIJIU analysis. AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+  },
+  {
     "slug": "finished-piston-rod-drawing-revision-order",
     "title": "Ordering two finished piston rods from a parts list",
     "excerpt": "A parts list calls for two rods and twelve swing cylinders. Which lines can a rod shop quote, and where does it need a drawing?",
